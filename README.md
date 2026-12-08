@@ -55,7 +55,7 @@ fly-lash/
 │   ├── img4.PNG
 │   └── img5.PNG                # Imagens ilustrativas do portfólio
 ├── backend/
-│   ├── package.json            # flylash-backend — Express 5, Prisma 6, CORS, dotenv
+│   ├── package.json            # flylash-backend — Express 4, Prisma 6, CORS, dotenv
 │   ├── prisma/
 │   │   └── schema.prisma       # Modelos: Service, Appointment, Message, Testimonial
 │   └── src/
@@ -120,19 +120,25 @@ Base: `http://localhost:3000`
 
 A modelagem segue a disciplina de Modelagem e Desenvolvimento Orientado a Objetos: cada modelo corresponde a uma entidade do problema real, com atributos e responsabilidades próprios. Os quatro pilares da POO orientam o desenho — encapsulamento (dados protegidos e acessados por métodos/controladores), herança e polimorfismo (reaproveitamento e comportamento por rota/controlador) e abstração (a API esconde a complexidade do banco atrás das rotas). Referência da disciplina: https://github.com/luiscarlosjunior/aulas-graduacao/tree/master/02-programacao/java/03-POO
 
-## ⚠️ Limitações conhecidas (a corrigir)
+## ✅ Correções aplicadas (22:50, 07/12/2026)
 
-Estes pontos são do código original do Drive e foram mantidos fiéis nesta entrega, para não esconder o estado real do projeto:
+O código original do Drive foi corrigido nesta entrega, sem mudar a ideia do projeto:
 
-1. Os controladores importam `../database/prisma`, mas o cliente Prisma está em `src/banco_de_dados/prisma.js` — o caminho precisa ser ajustado para o backend subir.
-2. `messages.controller.js` está idêntico a `appointments.controller.js`: ele cria e lista `Appointment`, e não `Message`.
-3. O número de WhatsApp no site (`5511999999999`) é provisório e precisa ser trocado pelo número real do estúdio.
-4. O agendamento pelo site ainda depende da integração do frontend com a API (hoje os botões apontam para o WhatsApp).
-5. Não há autenticação, pagamento online, painel administrativo nem notificações automáticas — são trabalhos futuros previstos no relatório do projeto.
+1. **Import do Prisma corrigido:** os 4 controladores agora importam `../banco_de_dados/prisma`, que é onde o cliente Prisma realmente está. Antes importavam `../database/prisma`, e o backend não subia.
+2. **Mensagens corrigidas:** `messages.controller.js` agora cria e lista `Message` (`name`, `phone`, `message`), e não mais `Appointment` como no original.
+3. **Validação e erros:** `POST /appointments` e `POST /messages` agora devolvem 400 quando falta campo obrigatório e 500 com mensagem quando algo falha no banco, em vez de quebrar. As listagens agora têm ordenação.
+4. **`package.json` ajustado:** Express 4.21.2 (estável), scripts `postinstall` (gera o Prisma Client), `db:push` e `start`/`dev`, e Node >= 18.
+5. **Servidor:** rota `GET /` de saúde da API e resposta 404 em JSON para rotas inexistentes.
+
+## ⚠️ Limitações que ainda ficam
+
+1. O número de WhatsApp no site (`5511999999999`) é provisório e precisa ser trocado pelo número real do estúdio.
+2. O agendamento pelo site ainda depende da integração do frontend com a API (hoje os botões apontam para o WhatsApp).
+3. Não há autenticação, pagamento online, painel administrativo nem notificações automáticas — são trabalhos futuros previstos no relatório do projeto.
 
 ## 📊 Status
 
-🔴 Em entrega — repositório criado, código e documentação organizados a partir do Drive, aguardando upload dos arquivos, revisão das limitações acima e envio do formulário e do banner.
+🔴 Em entrega — repositório criado, código corrigido e documentação organizada a partir do Drive, aguardando upload dos arquivos corrigidos, envio do formulário e do banner.
 
 ## 📚 Referências
 
