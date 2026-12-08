@@ -1,0 +1,9 @@
+Fly Lash - Link para entrar no site
+
+Site no ar (GitHub Pages):
+https://kaiquecavalcante-design.github.io/fly-lash/
+
+Site na pasta site-pronto:
+https://kaiquecavalcante-design.github.io/fly-lash/site-pronto/
+
+Para abrir o site no computador sem internet, abra o arquivo index.html desta pasta no navegador.
