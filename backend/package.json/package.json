@@ -1,0 +1,25 @@
+{
+    "dependencies": {
+        "@prisma/client": "^6.0.0",
+        "cors": "^2.8.5",
+        "dotenv": "^17.0.0",
+        "express": "^4.21.2"
+    },
+    "description": "Backend do projeto Fly Lash",
+    "devDependencies": {
+        "prisma": "^6.0.0"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "license": "ISC",
+    "main": "src/server.js",
+    "name": "flylash-backend",
+    "scripts": {
+        "db:push": "prisma db push",
+        "dev": "node src/server.js",
+        "postinstall": "prisma generate",
+        "start": "node src/server.js"
+    },
+    "version": "1.0.0"
+}
